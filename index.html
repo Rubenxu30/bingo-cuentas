@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3643ba">
+  <title>Bingo cuentas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icono-192.png">
+  <link rel="apple-touch-icon" href="icono-192.png">
+  <style>
+    html, body { height: 100%; margin: 0; background: #3643ba; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+    p { margin: 0; padding: 40vh 24px 0; color: #fff; font: 600 1.1rem system-ui, sans-serif; text-align: center; }
+  </style>
+</head>
+<body>
+  <script>
+    // Muestra la aplicación de Google y recuerda en este móvil qué dispositivo es.
+    const APLICACION = 'https://script.google.com/macros/s/AKfycbycUkNaqNv4jf684NbpVcaERUVGkN_bThW1UiSPnhsu9g-b1UBskh9830ROOJjF2Ci0/exec';
+
+    function abrir() {
+      const marco = document.createElement('iframe');
+      marco.title = 'Bingo cuentas';
+      marco.src = APLICACION + '?app=1&d=' + encodeURIComponent(localStorage.getItem('dispositivo') || '');
+      document.body.replaceChildren(marco);
+    }
+
+    window.addEventListener('message', function (e) {
+      if (!/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin)) return;
+      const id = e.data && e.data.dispositivo;
+      if (typeof id === 'string' && /^[\w-]{1,64}$/.test(id)) localStorage.setItem('dispositivo', id);
+    });
+
+    if (navigator.onLine) {
+      abrir();
+    } else {
+      const aviso = document.createElement('p');
+      aviso.textContent = 'Sin conexión. Se abrirá sola cuando vuelva internet.';
+      document.body.replaceChildren(aviso);
+      window.addEventListener('online', abrir, { once: true });
+    }
+  </script>
+</body>
+</html>
