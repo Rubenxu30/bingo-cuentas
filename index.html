@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#3643ba">
-  <title>Bingo cuentas</title>
+  <title>Membership Bingo</title>
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icono-192.png">
   <link rel="apple-touch-icon" href="icono-192.png">
@@ -36,7 +38,7 @@
 
     function abrir() {
       const marco = document.createElement('iframe');
-      marco.title = 'Bingo cuentas';
+      marco.title = 'Membership Bingo';
       marco.src = APLICACION + '?app=1&d=' + encodeURIComponent(localStorage.getItem('dispositivo') || '');
       document.querySelector('main').replaceChildren(marco);
     }
